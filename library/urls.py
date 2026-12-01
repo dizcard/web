@@ -1,9 +1,10 @@
 from django.urls import path
 from .views import (
     HomeView,
-    UserView ,UserDetailView,CreateUserView,
-    BookView ,DetailBookView,CreateBookView,
-    UserBookView, DetailUserBookView,CreateUserBookView
+    UserView, UserDetailView, CreateUserView,
+    BookView, DetailBookView, CreateBookView,
+    UserBookView, DetailUserBookView, CreateUserBookView,
+    VideoView,
 )
 
 urlpatterns = [
@@ -17,4 +18,5 @@ urlpatterns = [
     path('userbooks/', UserBookView.as_view(), name='userbooks'),
     path('userbook/<int:pk>/', DetailUserBookView.as_view(), name='userbook'),
     path('userbooks/create/', CreateUserBookView.as_view(), name='create_userbook'),
+    path('videos/', VideoView.as_view(), name='videos'),
 ]

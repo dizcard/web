@@ -1,8 +1,8 @@
 from django.db.models import Q
 from django.shortcuts import render, redirect, get_object_or_404
 from django.views import View
-from .models import User, Book , UserBook
-from .forms import UserForm, BookForm, UserBookForm
+from .models import User, Book , UserBook,Video
+from .forms import UserForm, BookForm, UserBookForm,VideoForm
 
 
 class HomeView(View):
@@ -70,7 +70,16 @@ class CreateBookView(View):
             }
         )
 
-
+class VideoView(View):
+    def get(self, request):
+        videos = Video.objects.all()
+        return render(
+            request,
+            'video/videos.html',
+            {
+                'videos': videos
+            }
+        )
 
 
 class UserView(View):
@@ -183,5 +192,16 @@ class CreateUserBookView(View):
             "userbook/create_userbook.html",
             {
                 "form": form
+            }
+        )
+
+class VideoView(View):
+    def get(self, request):
+        videos = Video.objects.all()
+        return render(
+            request,
+            'video/videos.html',
+            {
+                'videos': videos
             }
         )

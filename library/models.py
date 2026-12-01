@@ -34,3 +34,7 @@ class UserBook(TimeStampedModel):
     olindi = models.DateField(auto_now_add=True)
     def __str__(self):
         return f"{self.user.first_name} - {self.book.title}"
+
+class Video(TimeStampedModel):
+    title = models.CharField(max_length=100)
+    video = models.FileField(upload_to='videos')
